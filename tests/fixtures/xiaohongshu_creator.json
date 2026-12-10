@@ -1,0 +1,17 @@
+{
+  "platform": "xiaohongshu",
+  "creator_id": "xhs_654321",
+  "creator": {
+    "external_id": "xhs_654321",
+    "display_name": "Wander Notes",
+    "handle": "wandernotes",
+    "followers": 56300
+  },
+  "notes": [
+    {
+      "external_id": "note_2001",
+      "title": "Weekend cafe guide",
+      "like_count": 887
+    }
+  ]
+}

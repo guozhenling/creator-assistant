@@ -1,0 +1,16 @@
+{
+  "platform": "douyin",
+  "creator": {
+    "external_id": "douyin_123456",
+    "display_name": "Street Food Lab",
+    "handle": "streetfoodlab",
+    "followers": 128400
+  },
+  "posts": [
+    {
+      "external_id": "video_1001",
+      "title": "Night market skewers",
+      "like_count": 3421
+    }
+  ]
+}

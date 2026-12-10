@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "creator-assistant"
+version = "0.2.0"
+description = "Creator analytics pipeline: ingest Douyin / Xiaohongshu / YouTube data, detect signals, and plan a 30-day content calendar."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Zhenling Guo" }]
+dependencies = [
+  "fastapi>=0.110",
+  "python-multipart",
+  "httpx",
+  "pillow",
+  "uvicorn",
+  "sqlalchemy>=2.0",
+  "pydantic>=2",
+  "pydantic-settings",
+  "alembic",
+  "pyyaml",
+]
+
+[project.optional-dependencies]
+# Xiaohongshu red_id resolution drives a local browser.
+browser = ["playwright"]
+# Managed deployments on PostgreSQL.
+postgres = ["psycopg[binary]"]
+dev = ["pytest", "pytest-cov", "pytest-timeout", "pytest-xdist", "ruff"]
+
+[project.scripts]
+ca-daily-job = "creator_assistant.jobs.daily_cli:main"
+ca-import-json = "creator_assistant.jobs.import_json_cli:main"
+ca-run-paradigms = "creator_assistant.jobs.paradigm_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+creator_assistant = ["**/*.yaml", "**/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+timeout = 120
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+  "E501",   # long Chinese UI strings and inline HTML templates
+  "B008",   # FastAPI dependency defaults
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["creator_assistant"]
+force-sort-within-sections = true

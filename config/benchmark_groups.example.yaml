@@ -1,0 +1,10 @@
+groups:
+  - group_name: ai-growth
+    platform: douyin
+    creator_ids:
+      - creator-1
+      - creator-2
+  - group_name: travel-notes
+    platform: xiaohongshu
+    creator_ids:
+      - creator-1

@@ -1,0 +1,35 @@
+{
+  "platform": "youtube",
+  "creator": {
+    "external_id": "UC_youtube_123456",
+    "display_name": "AI Tools Lab",
+    "handle": "@aitoolslab",
+    "followers": 96000
+  },
+  "videos": [
+    {
+      "external_id": "yt_video_1001",
+      "title": "5 AI tools that saved me 10 hours a week",
+      "like_count": 8200,
+      "view_count": 240000,
+      "cover_url": "https://i.ytimg.com/vi/yt_video_1001/hqdefault.jpg",
+      "topic_tags": ["AI工具", "效率", "生产力"]
+    },
+    {
+      "external_id": "yt_video_1002",
+      "title": "I tried every AI writing assistant — here's the verdict",
+      "like_count": 5400,
+      "view_count": 156000,
+      "cover_url": "https://i.ytimg.com/vi/yt_video_1002/hqdefault.jpg",
+      "topic_tags": ["AI写作", "测评"]
+    },
+    {
+      "external_id": "yt_video_1003",
+      "title": "How I use AI to run a one-person business",
+      "like_count": 12300,
+      "view_count": 410000,
+      "cover_url": "https://i.ytimg.com/vi/yt_video_1003/hqdefault.jpg",
+      "topic_tags": ["AI工具", "副业", "一人公司"]
+    }
+  ]
+}
