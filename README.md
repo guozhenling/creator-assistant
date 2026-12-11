@@ -62,6 +62,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e '.[dev]'
 
 ./run-web.sh                     # http://127.0.0.1:8001  (API docs at /docs; PORT=… to change)
+./run-web.sh --reset-db          # start over: old DB + work/raw moved to work/backups/<time>/
 ```
 
 Without any API keys, the app runs in fixture mode using the sample payloads in `tests/fixtures/`.

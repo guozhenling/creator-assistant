@@ -31,6 +31,10 @@ EOF
 fi
 
 cd "$ROOT_DIR"
+if [[ "${1:-}" == "--reset-db" ]]; then
+  "$VENV_PYTHON" -m creator_assistant.db.reset --yes
+  shift
+fi
 echo "Starting Creator Assistant at $APP_URL"
 echo "API docs: ${APP_URL}docs"
 
