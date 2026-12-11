@@ -20,7 +20,7 @@ def test_task_and_report_labels_are_chinese() -> None:
     assert task_status_label("running") == "执行中"
     assert task_status_label("succeeded") == "已完成"
     assert task_type_label("daily_job") == "每日对标任务"
-    assert task_type_label("multimodal_analysis") == "多模态拆解"
+    assert task_type_label("multimodal_analysis") == "多模态分析"
     assert report_type_label("content_decision") == "新账号内容决策"
     assert report_type_label("legacy") == "历史报告"
 

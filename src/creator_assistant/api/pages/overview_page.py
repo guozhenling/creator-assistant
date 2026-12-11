@@ -98,7 +98,7 @@ def render_overview_page(payload: dict) -> str:
     )
     return render_app_shell(
         active="overview",
-        title="内容情报工作台",
+        title="总览",
         subtitle="按流程推进：账号与内容、分析工作台、新账号决策、视频资产包。",
         body_html=body,
         payload=payload,

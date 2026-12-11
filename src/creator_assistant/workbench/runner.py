@@ -810,6 +810,15 @@ class WorkbenchTaskRunner:
                 return None
             return _serialize_with_events(session, task)
 
+    def list_recent_tasks(self, limit: int = 20) -> list[dict]:
+        from creator_assistant.db.workbench_repositories import list_recent_workbench_tasks
+        from creator_assistant.workbench.serializers import serialize_workbench_task_brief
+
+        self._ensure_startup_recovery()
+        with session_scope(self._database_url) as session:
+            fail_stale_running_tasks(session)
+            return [serialize_workbench_task_brief(task) for task in list_recent_workbench_tasks(session, limit)]
+
     def get_task_events(
         self,
         task_id: str,

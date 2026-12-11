@@ -33,6 +33,20 @@ def _daily_job_form(default_report_dir: str) -> str:
     )
 
 
+def _recent_tasks() -> str:
+    return (
+        '<section class="panel" style="padding:0" data-recent-tasks>'
+        '<header style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--border)">'
+        '<h2 style="margin:0">最近任务</h2>'
+        '<button type="button" class="btn sm" data-recent-refresh>刷新</button></header>'
+        '<div class="table-wrap"><table class="data-table"><thead><tr>'
+        '<th>任务名称</th><th>阶段</th><th>状态</th><th>提交时间</th><th class="num">耗时</th>'
+        "</tr></thead><tbody data-recent-rows>"
+        '<tr><td colspan="5" class="hint">正在读取任务…</td></tr>'
+        "</tbody></table></div></section>"
+    )
+
+
 def _observation_layer() -> str:
     return (
         '<section class="grid-2">'
@@ -49,15 +63,15 @@ def _observation_layer() -> str:
         '<p class="hint">任务完成后，报告路径和入库摘要会显示在这里；失败时给出可操作的下一步建议。</p>'
         "</div></section>"
         "</section>"
-        '<section class="panel"><h2>实时事件日志</h2>'
-        '<div class="event-log" data-event-log><div class="empty">还没有事件。提交任务后执行过程会实时显示。</div></div>'
-        "</section>"
+        '<section class="panel"><details data-event-log-details><summary>实时事件日志</summary>'
+        '<div class="event-log" data-event-log style="margin-top:12px"><div class="empty">还没有事件。提交任务后执行过程会实时显示。</div></div>'
+        "</details></section>"
     )
 
 
 def render_task_center_page(payload: dict) -> str:
     default_report_dir = str(payload.get("default_report_dir") or "")
-    body = _daily_job_form(default_report_dir) + _observation_layer()
+    body = _recent_tasks() + _observation_layer() + _daily_job_form(default_report_dir)
     return render_app_shell(
         active="tasks",
         title="任务中心",

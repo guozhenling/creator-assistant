@@ -1,30 +1,26 @@
 from collections.abc import Iterable
 import re
 
+from creator_assistant.api.ui.labels import STAGE_LABELS, TASK_STATUS_LABELS, TASK_TYPE_LABELS, stage_label
+
+__all__ = [
+    "STAGE_LABELS",
+    "TASK_STATUS_LABELS",
+    "TASK_TYPE_LABELS",
+    "join_labels",
+    "platform_label",
+    "prompt_label",
+    "report_type_label",
+    "safe_filename_part",
+    "stage_label",
+    "task_status_label",
+    "task_type_label",
+]
+
 PLATFORM_LABELS = {
     "douyin": "抖音",
     "xiaohongshu": "小红书",
     "youtube": "YouTube",
-}
-
-TASK_STATUS_LABELS = {
-    "idle": "空闲",
-    "submitting": "提交中",
-    "accepted": "排队中",
-    "queued": "排队中",
-    "running": "执行中",
-    "succeeded": "已完成",
-    "failed": "失败",
-    "stale": "已过期",
-}
-
-TASK_TYPE_LABELS = {
-    "daily_job": "每日对标任务",
-    "content_decision": "新账号决策",
-    "multimodal_analysis": "多模态拆解",
-    "manual_collect": "手动采集",
-    "local_video_analysis": "本地视频拆解",
-    "cover_paradigm_analysis": "封面范式分析",
 }
 
 REPORT_TYPE_LABELS = {

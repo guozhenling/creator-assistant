@@ -20,7 +20,8 @@ It runs as a local FastAPI workbench with background tasks, a SQLite or PostgreS
 | **Signals** | Deterministic detectors for breakout content, creator growth acceleration, topic trends and benchmark gaps. |
 | **Paradigm analysis** | Rule-based title-hook classification, image features from covers (PIL), and optional LLM clustering of top titles into reusable patterns. |
 | **Content decision** | Benchmark evidence → scored topic opportunities (six sub-scores plus a risk penalty) → content pillars → 30-day calendar → per-topic execution briefs. |
-| **Workbench** | Server-rendered UI with a background task runner, a live event log and a report centre. |
+| **Workbench** | Server-rendered UI with a background task runner, a task drawer, a live event log and a report centre. It shares the *Workbench UI* design system with [TaleToon](https://github.com/guozhenling/taletoon). |
+| **English / 中文** | English by default, 中文 one click away. Pages are written in Chinese, and an exact-match dictionary translates them in the browser. `tests/test_ui_i18n.py` renders every page and fails if a static string has no English translation. |
 
 ## Architecture
 

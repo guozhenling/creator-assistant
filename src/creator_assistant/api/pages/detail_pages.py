@@ -91,7 +91,7 @@ def render_creator_detail_page(platform: str, creator_id: str) -> str:
           const dist = hookP.paradigm_data.distribution || {};
           const labels = Object.keys(dist);
           const data = labels.map(function(k){return dist[k].count || 0;});
-          makeChart("hook-chart","doughnut",labels,[{label:"钩子类型",data:data,backgroundColor:["#c44900","#1d4ed8","#1b7f4b","#b8860b","#14213d"]}],{plugins:{legend:{position:"right"}}});
+          makeChart("hook-chart","doughnut",labels,[{label:"钩子类型",data:data,backgroundColor:["#0e6e66","#2347b8","#17703a","#9a4a0b","#6a6a72"]}],{plugins:{legend:{position:"right"}}});
           document.getElementById("hook-summary").textContent = "主导钩子：" + (hookP.paradigm_data.dominant_type||"—") + "（共 " + (hookP.paradigm_data.total||0) + " 条）";
         } else {
           document.getElementById("hook-summary").textContent = "尚未运行 hook 范式，可在范式页运行。";
@@ -101,7 +101,7 @@ def render_creator_detail_page(platform: str, creator_id: str) -> str:
         const items = (d.content_items||[]).slice(0,20);
         const bars = items.map(function(it){ return (it.latest_metrics||{}).like_count || 0; });
         const titles = items.map(function(it){ return (it.title||"").slice(0,16); });
-        makeChart("top-chart","bar",titles,[{label:"点赞",data:bars,backgroundColor:"#c44900"}],{indexAxis:"y",plugins:{legend:{display:false}}});
+        makeChart("top-chart","bar",titles,[{label:"点赞",data:bars,backgroundColor:"#0e6e66"}],{indexAxis:"y",plugins:{legend:{display:false}}});
 
         // content table
         const tbody = document.getElementById("content-tbody");
@@ -188,7 +188,7 @@ def render_content_item_detail_page(platform: str, content_id: str) -> str:
         const snaps = d.metric_snapshots || [];
         const labels = snaps.map(function(s){return (s.snapshot_time||"").slice(5,16);});
         function ds(label,key,color){ return {label:label,data:snaps.map(function(s){return s[key];}),borderColor:color,backgroundColor:color,tension:0.3}; }
-        makeChart("trend-chart","line",labels,[ds("点赞","like_count","#c44900"),ds("评论","comment_count","#1d4ed8"),ds("播放","view_count","#1b7f4b")],{plugins:{legend:{position:"bottom"}}});
+        makeChart("trend-chart","line",labels,[ds("点赞","like_count","#0e6e66"),ds("评论","comment_count","#2347b8"),ds("播放","view_count","#17703a")],{plugins:{legend:{position:"bottom"}}});
 
         // cover card
         const cover = d.cover_feature;
@@ -328,7 +328,7 @@ def render_content_decision_detail_page(run_id: str) -> str:
 
         // score chart
         const ops = d.opportunities || [];
-        makeChart("score-chart","bar",ops.map(function(o){return o.topic_name;}),[{label:"得分",data:ops.map(function(o){return o.score;}),backgroundColor:"#c44900"}],{indexAxis:"y",plugins:{legend:{display:false}}});
+        makeChart("score-chart","bar",ops.map(function(o){return o.topic_name;}),[{label:"得分",data:ops.map(function(o){return o.score;}),backgroundColor:"#0e6e66"}],{indexAxis:"y",plugins:{legend:{display:false}}});
 
         // opportunities table
         const ot = document.querySelector("#opp-table tbody");
@@ -419,7 +419,7 @@ def render_paradigm_view_page(
           <div style="display:flex;gap:10px;align-items:center">
             <button type="submit" class="primary btn" name="action" value="view">查看结果</button>
             <button type="button" class="btn ghost" id="analyze-btn">运行范式分析</button>
-            <span class="status-badge" id="analyze-status" style="background:rgba(20,33,61,0.08);padding:5px 10px;border-radius:999px;font-size:12px">空闲</span>
+            <span class="status-badge" id="analyze-status" style="background:rgba(23,23,26,0.08);padding:5px 10px;border-radius:999px;font-size:12px">空闲</span>
           </div>
           <div class="field-error" id="err" style="color:var(--err);font-size:12px;min-height:1px"></div>
         </form>
@@ -496,7 +496,7 @@ def render_paradigm_view_page(
           result.innerHTML = '<h3>'+escapeHtml(row.creator_id)+' · hook</h3>'
             + '<div class="chart-wrap" style="min-height:220px"><canvas id="pv-chart" height="220"></canvas></div>'
             + '<p class="muted">主导钩子：'+escapeHtml(data.dominant_type||"—")+'（共 '+(data.total||0)+' 条）</p>';
-          makeChart("pv-chart","doughnut",labels,[{label:"钩子",data:labels.map(function(k){return dist[k].count||0;}),backgroundColor:["#c44900","#1d4ed8","#1b7f4b","#b8860b","#14213d"]}]);
+          makeChart("pv-chart","doughnut",labels,[{label:"钩子",data:labels.map(function(k){return dist[k].count||0;}),backgroundColor:["#0e6e66","#2347b8","#17703a","#9a4a0b","#6a6a72"]}]);
         } else if(pt==="title"){
           const ps = data.paradigms || [];
           result.innerHTML = '<h3>'+escapeHtml(data.creator||row.creator_id)+' · title</h3>'

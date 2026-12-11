@@ -8,8 +8,9 @@ from creator_assistant.api.ui.nav import render_side_nav
 
 def test_nav_brand_and_items_are_chinese() -> None:
     html = render_side_nav("overview")
-    assert "内容情报工作台" in html
-    assert "Content Intel" not in html
+    assert "Creator Assistant" in html
+    assert "内容情报工作台" not in html
+    assert "账号与内容" in html  # labels are authored in the source locale; English comes from ui/i18n_en.py
 
 
 def test_main_pages_do_not_show_core_english_product_copy() -> None:

@@ -6,7 +6,7 @@ scripts, and tests (spec §21.1); the homepage uses these workbench endpoints
 exclusively (spec §21.2).
 """
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from creator_assistant.content_decision.schemas import NewAccountBrief
@@ -206,6 +206,11 @@ class CoverParadigmAnalysisRequest(BaseModel):
 @router.post("/tasks/cover-paradigm-analysis", summary="提交封面范式分析任务")
 def submit_cover_paradigm_analysis(request: CoverParadigmAnalysisRequest) -> dict:
     return runner.submit_cover_paradigm_analysis(**request.model_dump())
+
+
+@router.get("/tasks", summary="列出最近任务")
+def list_recent_tasks(limit: int = Query(default=20, ge=1, le=100)) -> dict:
+    return {"tasks": runner.list_recent_tasks(limit=limit)}
 
 
 @router.get("/tasks/latest", summary="查询最近任务")

@@ -95,6 +95,22 @@ def _artifact_summaries(value: Any) -> list[dict[str, Any]]:
     return summaries
 
 
+def serialize_workbench_task_brief(task: WorkbenchTask) -> dict:
+    """A light row for task lists: no events or artifacts."""
+    return {
+        "task_id": task.task_id,
+        "task_type": task.task_type,
+        "status": _effective_status(task),
+        "stage": task.stage,
+        "progress_message": _safe_text(task.progress_message),
+        "error_message": _safe_text(task.error_message),
+        "submitted_at": _iso(task.submitted_at),
+        "started_at": _iso(task.started_at),
+        "finished_at": _iso(task.finished_at),
+        "updated_at": _iso(task.updated_at),
+    }
+
+
 def serialize_workbench_task(task: WorkbenchTask, *, session=None) -> dict:  # noqa: ARG001 - kept for API symmetry
     status = _effective_status(task)
     result_summary = _result_summary(task)

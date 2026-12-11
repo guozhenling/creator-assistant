@@ -173,6 +173,14 @@ def get_workbench_task(session: Session, task_id: str) -> WorkbenchTask | None:
     return session.execute(select(WorkbenchTask).where(WorkbenchTask.task_id == task_id)).scalar_one_or_none()
 
 
+def list_recent_workbench_tasks(session: Session, limit: int = 20) -> list[WorkbenchTask]:
+    return list(
+        session.execute(
+            select(WorkbenchTask).order_by(desc(WorkbenchTask.submitted_at), desc(WorkbenchTask.id)).limit(limit)
+        ).scalars()
+    )
+
+
 def get_latest_workbench_task(session: Session) -> WorkbenchTask | None:
     return session.execute(
         select(WorkbenchTask).order_by(desc(WorkbenchTask.submitted_at), desc(WorkbenchTask.id)).limit(1)

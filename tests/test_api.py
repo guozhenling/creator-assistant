@@ -46,7 +46,7 @@ def test_homepage_returns_dashboard_html(monkeypatch, tmp_path: Path) -> None:
     # Phase 2 App Shell: homepage is now the overview page. Task forms live on
     # their own routes; the shell + shared helpers are the homepage contract.
     assert 'data-shell="workbench"' in response.text
-    assert "内容情报工作台" in response.text
+    assert "Creator Assistant" in response.text
     assert "function submitTask" in response.text
     assert "Street Food Lab" in response.text
 
