@@ -7,6 +7,7 @@ through the same matching rules as the browser translator.
 """
 
 from html.parser import HTMLParser
+import re
 
 from fastapi.testclient import TestClient
 import pytest
@@ -108,3 +109,15 @@ def test_shell_defaults_to_english_with_language_switch():
     assert 'data-lang-choice="zh"' in html
     assert "Creator Assistant" in html
     assert "内容情报工作台" not in html
+
+
+def test_task_status_hook_is_only_the_drawer_chip():
+    """Regression: the shell once mirrored the task status onto <body> as
+    data-task-status, so the state machine's setText("[data-task-status]")
+    matched <body> on the next poll and replaced the whole page with "执行中"."""
+    from creator_assistant.api.ui.scripts import WORKBENCH_JS
+
+    assert "dataset.taskStatus" not in WORKBENCH_JS
+    html = TestClient(app).get("/accounts/view").text
+    hooks = re.findall(r"<(\w+)[^>]*\sdata-task-status[\s>]", html)
+    assert hooks == ["span"]

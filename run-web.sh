@@ -6,7 +6,8 @@ VENV_PYTHON="$ROOT_DIR/.venv/bin/python"
 ENV_FILE="$ROOT_DIR/.env"
 RAW_DIR="$ROOT_DIR/work/raw"
 REPORT_DIR="${REPORT_DIR:-$ROOT_DIR/work/reports}"
-APP_URL="${APP_URL:-http://127.0.0.1:8000/}"
+PORT="${PORT:-8001}"
+APP_URL="${APP_URL:-http://127.0.0.1:${PORT}/}"
 
 if [[ ! -x "$VENV_PYTHON" ]]; then
   echo "Missing virtualenv python at $VENV_PYTHON" >&2
@@ -40,4 +41,4 @@ if command -v open >/dev/null 2>&1; then
   ) &
 fi
 
-exec "$VENV_PYTHON" -m uvicorn creator_assistant.api.main:app --reload --reload-dir src
+exec "$VENV_PYTHON" -m uvicorn creator_assistant.api.main:app --port "$PORT" --reload --reload-dir src

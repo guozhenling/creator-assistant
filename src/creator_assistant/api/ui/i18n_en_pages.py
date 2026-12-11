@@ -189,6 +189,11 @@ ANALYSIS_EN: dict[str, str] = {
     "暂无可用模板。": "No templates yet.",
     "互动指标仅作相关性参考，不代表封面因果贡献。": "Engagement metrics show correlation only, not the cover’s causal effect.",
     "模板库": "Templates",
+    "代表样本": "Example samples",
+    "封面 Prompt": "Cover prompt",
+    "生产配方": "Production recipe",
+    "有效封面样本不足，范式仅供参考。": "Too few usable cover samples; treat these patterns as a rough guide.",
+    "范围": "Scope",
     "风险提示": "Caveats",
 }
 
@@ -384,6 +389,8 @@ VIDEO_EN: dict[str, str] = {
 REPORTS_EN: dict[str, str] = {
     "查看、预览和下载历史报告。": "View, preview and download past reports.",
     "大小": "Size",
+    "文件名": "File name",
+    "删除": "Delete",
     "暂无报告": "No reports yet",
     "运行任务后，报告会出现在这里。": "Reports appear here after you run a task.",
     "按 benchmark 分组驱动每日采集、入库与报告导出。": "Collect, save and report on each benchmark group daily.",

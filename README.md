@@ -61,7 +61,7 @@ Every entry point (API, CLI, background task) produces a platform-shaped payload
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e '.[dev]'
 
-./run-web.sh                     # http://127.0.0.1:8000  (API docs at /docs)
+./run-web.sh                     # http://127.0.0.1:8001  (API docs at /docs; PORT=… to change)
 ```
 
 Without any API keys, the app runs in fixture mode using the sample payloads in `tests/fixtures/`.
